@@ -97,6 +97,22 @@ async function saveUrl(api: PluginAPI, url: string): Promise<string> {
   return saved;
 }
 
+/**
+ * The viewer URL with a fresh `_rb` query parameter. Viewers often serve their index page with
+ * Last-Modified but no Cache-Control, so the browser may show a heuristically cached (possibly
+ * outdated, e.g. a different viewer that used to live at the same address) page without asking the
+ * server. A unique URL per load always fetches the current page; its assets keep their own caching.
+ */
+function freshUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.set('_rb', Date.now().toString(36));
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 function hostLabel(url: string): string {
   try {
     const u = new URL(url);
@@ -127,13 +143,13 @@ function render(container: HTMLElement, settingsOpen = false): void {
     ${mixed && !showSettings ? '<p class="rb-warn">This page is served over HTTPS but the viewer URL is HTTP: the browser will block it. Use an HTTPS URL.</p>' : ''}
     <div class="rb-body">
       ${url && !showSettings
-        ? `<iframe class="rb-frame" src="${esc(url)}" title="Remote browser live view" allow="clipboard-read; clipboard-write; fullscreen; autoplay" referrerpolicy="no-referrer"></iframe>`
+        ? `<iframe class="rb-frame" src="${esc(freshUrl(url))}" title="Remote browser live view" allow="clipboard-read; clipboard-write; fullscreen; autoplay" referrerpolicy="no-referrer"></iframe>`
         : settingsHtml(url)}
     </div>`;
 
   root.querySelector('[data-act="reload"]')?.addEventListener('click', () => {
     const f = root.querySelector<HTMLIFrameElement>('.rb-frame');
-    if (f) f.src = st.url;
+    if (f) f.src = freshUrl(st.url);
   });
   root.querySelector('[data-act="open"]')?.addEventListener('click', () => {
     window.open(st.url, '_blank', 'noopener');
