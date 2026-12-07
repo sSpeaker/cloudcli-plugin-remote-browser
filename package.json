@@ -1,0 +1,16 @@
+{
+  "name": "cloudcli-plugin-remote-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CloudCLI UI plugin: a tab with the live view of a remote browser.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  }
+}

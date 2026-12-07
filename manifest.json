@@ -1,0 +1,13 @@
+{
+  "name": "remote-browser",
+  "displayName": "Browser",
+  "version": "0.1.0",
+  "description": "Embed the live view of a remote browser (CloakBrowser Manager, KasmVNC, noVNC, Neko...) in a tab, next to the agent that drives it.",
+  "author": "sSpeaker",
+  "icon": "icon.svg",
+  "type": "module",
+  "slot": "tab",
+  "entry": "dist/index.js",
+  "server": "dist/server.js",
+  "permissions": []
+}
