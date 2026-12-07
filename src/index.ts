@@ -67,9 +67,9 @@ const CSS = `
 .rb-card{max-width:560px;margin:0 auto}
 .rb-card h2{font-size:16px;margin:0 0 4px}
 .rb-card p{margin:0 0 12px;color:var(--rb-muted)}
-.rb-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rb-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 .rb-input{flex:1;min-width:220px;height:32px;padding:0 10px;border:1px solid var(--rb-border);border-radius:6px;background:var(--rb-bg);color:var(--rb-text);font:inherit}
-.rb-msg{min-height:18px;margin:4px 0 12px;font-size:12px}
+.rb-msg{min-height:16px;margin:0 0 8px;font-size:12px}
 .rb-msg.rb-err{color:#f85149}
 .rb-warn{margin:0;padding:6px 10px;background:var(--rb-warnBg);color:var(--rb-warnText);border-bottom:1px solid var(--rb-border);font-size:12px;flex:none}
 .rb-card ul{margin:0 0 12px;padding-left:18px;color:var(--rb-muted)}
